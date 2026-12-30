@@ -2429,5 +2429,18 @@ document.addEventListener('visibilitychange',()=>{ if(document.hidden)lastTs=0; 
 // 立ち上げと同時にBGM開始（Kanta指示 2026-12-27「ゲーム中は鳴るんだから立ち上げと同時に鳴らせば」）。端末が許可すればタイトルから鳴り、ロックされていてもスケジューラのresumeリトライと最初のタップの unlockAudio が引き継ぐ
 bgmStart();
 </script>
+<script>
+/* ===== アクセスカウンター（Abacus、リズム／四目並べhub版と同方式。hub=github.io のときだけ数える） ===== */
+(function(){
+  try{ if(!/(^|\.)github\.io$/.test(location.hostname)) return; }catch(e){ return; }
+  var NS='koneko-scramble-kandenti-2026-x4d7';
+  function hit(key){ try{ fetch('https://abacus.jasoncameron.dev/hit/'+NS+'/'+key,{mode:'cors',cache:'no-store'}).catch(function(){}); }catch(e){} }
+  try{
+    if(!sessionStorage.getItem('koneko-scramble-counter-visited')){ sessionStorage.setItem('koneko-scramble-counter-visited','1'); hit('visits'); }
+  }catch(e){ hit('visits'); }
+  var wasPlay=false;
+  setInterval(function(){ try{ var p=(typeof state!=='undefined'&&state==='play'); if(p&&!wasPlay){ hit('plays'); } wasPlay=p; }catch(e){} },600);
+})();
+</script>
 </body>
 </html>
